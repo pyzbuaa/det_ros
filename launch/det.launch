@@ -1,0 +1,11 @@
+<launch>
+  <arg name="image_topic" default="/camera/image_raw"/>
+  <arg name="det_topic" default="/det"/>
+  <arg name="model_path" default="$(env HOME)/workspace/det/model/yolov5.rknn"/>
+
+  <node pkg="det" type="det_node" name="det_node" output="screen">
+    <param name="image_topic" value="$(arg image_topic)"/>
+    <param name="det_topic" value="$(arg det_topic)"/>
+    <param name="model_path" value="$(arg model_path)"/>
+  </node>
+</launch>
