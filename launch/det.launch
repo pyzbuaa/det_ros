@@ -1,7 +1,7 @@
 <launch>
   <arg name="image_topic" default="/camera/image_raw"/>
   <arg name="det_topic" default="/det"/>
-  <arg name="model_path" default="$(env HOME)/workspace/det/model/yolov5.rknn"/>
+  <arg name="model_path" default="config/yolov5.rknn"/>
 
   <node pkg="det" type="det_node" name="det_node" output="screen">
     <param name="image_topic" value="$(arg image_topic)"/>
